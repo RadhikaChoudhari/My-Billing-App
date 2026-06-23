@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing App Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="main-dashboard">
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>BillingApp</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="menu-item active">
+                        <a href="#home"><i class="fa-solid fa-house"></i> Home</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#items"><i class="fa-solid fa-list-ul"></i> Items</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#parties"><i class="fa-solid fa-users"></i> Parties</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#sales"><i class="fa-solid fa-cart-shopping"></i> Sales</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#purchase"><i class="fa-solid fa-bag-shopping"></i> Purchase</a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#reports"><i class="fa-solid fa-chart-line"></i> Reports</a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+  <div id="app-profile-card" style="background: #ffffff; padding: 18px 24px; border-radius: 6px; border: 1px solid #e2e8f0; cursor: pointer; position: relative; transition: all 0.2s ease;" title="Click anywhere here to edit profile details">
+    
+    <div class="edit-hover-indicator" style="position: absolute; top: 10px; right: 15px; color: #2b6cb0; font-size: 0.8rem; font-weight: 600; background: #ebf8ff; padding: 2px 6px; border-radius: 4px;">
+        <i class="fa-solid fa-pen-to-square"></i> Edit Profile
+    </div>
+
+    <h2 id="header-shop-name" style="margin: 0 0 6px 0; color: #2d3748; font-size: 1.45rem; font-weight: 700; letter-spacing: 0.5px;">SHRADDHA KRUSHI KENDRA</h2>
+    
+    <div style="display: flex; flex-direction: column; gap: 4px;">
+        <span id="header-address" style="color: #4a5568; font-size: 0.95rem; display: flex; align-items: center; gap: 6px;">
+            <i class="fa-solid fa-location-dot" style="color: #718096;"></i> At.Post. Sawad TQ. DIST. Hingoli
+        </span>
+        
+        <div style="display: flex; gap: 20px; align-items: center; margin-top: 4px; font-size: 0.95rem; color: #4a5568;">
+            <span><i class="fa-solid fa-phone" style="color: #a0aec0;"></i> Contact: <strong id="header-phone">N/A</strong></span>
+            <span style="background: #ebf8ff; color: #2b6cb0; padding: 2px 8px; border-radius: 4px; border: 1px solid #bee3f8; font-size: 0.85rem; font-weight: bold; letter-spacing: 0.5px;">
+                GSTIN: <span id="header-gstin">URD</span>
+            </span>
+        </div>
+    </div>
+</div>
+
+<div id="profile-modal-overlay" style="display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(26, 32, 44, 0.4); z-index: 9999; justify-content: center; align-items: center;">
+    <div style="background: #ffffff; padding: 24px; border-radius: 8px; width: 440px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); font-family: sans-serif;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #edf2f7; padding-bottom: 12px;">
+            <h3 style="margin:0; color: #1a202c; font-size: 1.2rem;"><i class="fa-solid fa-store" style="color:#2b6cb0;"></i> Edit Business Details</h3>
+            <span id="modal-close-x" style="cursor: pointer; font-size: 1.4rem; color: #a0aec0; font-weight: bold;">&times;</span>
+        </div>
+
+        <form id="profile-update-form">
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.85rem; color: #4a5568;">SHOP / BUSINESS NAME</label>
+                <input type="text" id="modal-input-name" required style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e0; border-radius: 4px; font-size: 0.95rem;">
+            </div>
+
+            <div style="margin-bottom: 14px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.85rem; color: #4a5568;">ADDRESS LOCATION</label>
+                <input type="text" id="modal-input-address" required style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e0; border-radius: 4px; font-size: 0.95rem;">
+            </div>
+
+            <div style="display: flex; gap: 14px; margin-bottom: 24px;">
+                <div style="flex: 1;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.85rem; color: #4a5568;">CONTACT PHONE</label>
+                    <input type="text" id="modal-input-phone" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e0; border-radius: 4px; font-size: 0.95rem;">
+                </div>
+                <div style="flex: 1;">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.85rem; color: #4a5568;">GSTIN NUMBER</label>
+                    <input type="text" id="modal-input-gstin" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e0; border-radius: 4px; font-size: 0.95rem;">
+                </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #edf2f7; padding-top: 14px;">
+                <button type="button" id="modal-cancel-btn" style="background: #edf2f7; color: #4a5568; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer;">Cancel</button>
+                <button type="submit" style="background: #2b6cb0; color: #ffffff; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; cursor: pointer;">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <main class="main-content">
+    <div id="home-view" class="app-view active-view">
+    <div id="company-master-header" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 15px 20px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+        <div>
+            <h1 id="display-comp-name" style="margin: 0; color: #2d3748; font-size: 1.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; text-align: left;">Loading Business Identity...</h1>
+            <p id="display-comp-address" style="margin: 5px 0 0 0; color: #718096; font-size: 0.95rem; text-align: left;"><i class="fa-solid fa-location-dot"></i> Address Placeholder</p>
+        </div>
+        <div style="text-align: right; line-height: 1.4;">
+            <div style="font-size: 0.95rem; color: #4a5568;"><i class="fa-solid fa-phone"></i> <strong>Contact:</strong> <span id="display-comp-phone">N/A</span></div>
+            <div style="margin-top: 4px; font-size: 0.95rem; color: #2c5282; background: #ebf8ff; padding: 2px 8px; border-radius: 4px; display: inline-block; font-weight: 600; border: 1px solid #bee3f8;">
+                GSTIN: <span id="display-comp-gstin">URD</span>
+            </div>
+        </div>
+    </div>
+
+    <header class="dashboard-header" style="margin-bottom: 20px;">
+        <div>
+            <h2 style="margin: 0; text-align: left;">Business Performance Hub</h2>
+            <p class="current-date" style="margin: 5px 0 0 0; text-align: left;">Real-time snapshots of operations and inventory positions</p>
+        </div>
+    </header>
+
+            <div class="dashboard-grid">
+                <div class="metric-card card-sales">
+                    <div class="metric-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="metric-info">
+                        <h3>Today's Sales</h3>
+                        <div class="metric-value">₹ 0.00</div>
+                        <div class="metric-subtext">0 Invoices generated</div>
+                    </div>
+                </div>
+
+                <div class="metric-card card-purchase">
+                    <div class="metric-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                    <div class="metric-info">
+                        <h3>Today's Purchases</h3>
+                        <div class="metric-value">₹ 0.00</div>
+                        <div class="metric-subtext">0 Vouchers registered</div>
+                    </div>
+                </div>
+
+                <div class="metric-card card-alert" id="trigger-low-stock-view" style="cursor: pointer; background: #fff5f5; border: 1px solid #feb2b2; transition: all 0.2s ease;">
+                    <div class="metric-icon" style="color: #e53e3e;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="metric-info">
+                        <h3 style="color: #c53030;">Low Stock Items</h3>
+                        <div class="metric-value" style="color: #9b2c2c;">0 Items</div>
+                        <div class="metric-subtext" style="color: #e53e3e; font-weight: 600;">👉 Click to see items list</div>
+                    </div>
+                </div>
+            </div>
+
+            <section class="dashboard-details" id="low-stock-detail-panel" style="margin-top: 25px; display: none;">
+                <div class="content-box" style="border: 1px solid #f5c6cb; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <div class="box-header" style="background: #f8d7da; border-bottom: 1px solid #f5c6cb; display: flex; justify-content: space-between; align-items: center;">
+                        <h2 style="color: #721c24; margin: 0; font-size: 1.1rem;"><i class="fa-solid fa-list-check"></i> Stock Replenishment Action Sheet</h2>
+                        <button class="btn-secondary" id="btn-close-low-stock" style="padding: 4px 10px; font-size: 0.8rem; background: #fff; color: #721c24; border: 1px solid #f5c6cb;">Hide List</button>
+                    </div>
+                    <div style="padding: 0;">
+                        <table class="dashboard-table" style="margin: 0;">
+                            <thead style="background: #fff3f3;">
+                                <tr>
+                                    <th style="color: #721c24; width: 40%;">Product Name</th>
+                                    <th style="color: #721c24;">Current Stock Level</th>
+                                    <th style="color: #721c24;">Minimum Stock Required</th>
+                                    <th style="color: #721c24; text-align: center;">Status Warning</th>
+                                </tr>
+                            </thead>
+                            <tbody id="low-stock-tbody-list">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    <div id="items-view" class="app-view">
+        <header class="dashboard-header">
+            <div>
+                <h1>Product Inventory</h1>
+                <p class="current-date">Manage items, stock thresholds, and margins</p>
+            </div>
+            <button class="btn-primary" id="btn-add-new-item"><i class="fa-solid fa-plus"></i> Add New Item</button>
+        </header>
+
+        <section class="dashboard-details">
+            <div class="content-box">
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Net Weight</th>
+                                <th>Purchase Price</th>
+                                <th>Sale Price</th>
+                                <th>Stock Quantity</th>
+                                <th>Status</th>
+                                <th style="text-align: center; width: 180px;">Actions</th> </tr>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div id="reports-view" class="app-view">
+    <header class="dashboard-header">
+        <div>
+            <h1>Financial Reports Desk</h1>
+            <p class="current-date">Analyze transactional statements, inventory distributions, and turnover vectors</p>
+        </div>
+    </header>
+
+    <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+        <button id="btn-toggle-sales-report" class="btn-primary" style="background: #2b6cb0; border-color: #2b6cb0; padding: 10px 20px; font-weight: 600;">
+            <i class="fa-solid fa-basket-shopping"></i> Customer Sales Report
+        </button>
+        <button id="btn-toggle-purchase-report" class="btn-secondary" style="padding: 10px 20px; font-weight: 600;">
+            <i class="fa-solid fa-truck-field"></i> Purchase Report
+        </button>
+        <button id="btn-download-excel-report" style="background: #2e7d32; border: 1px solid #1b5e20; color: white; padding: 10px 20px; font-weight: 600; border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 8px; margin-left: auto;">
+        <i class="fa-solid fa-file-excel" style="font-size: 1.1rem;"></i> Export Spreadsheet (.xlsx)
+        </button>
+    </div>
+
+    <section id="report-sales-section" class="content-box" style="display: block;">
+        <div class="box-header" style="background: #ebf8ff; border-bottom: 1px solid #bee3f8;">
+            <h2 style="color: #2b6cb0;"><i class="fa-solid fa-file-invoice-dollar"></i> Customer Sales Breakdown Log</h2>
+        </div>
+        <div style="overflow-x: auto; padding: 0;">
+            <table class="dashboard-table">
+                <thead>
+                    <tr style="background: #ebf8ff;">
+                        <th>Date</th>
+                        <th>Bill No</th>
+                        <th>Customer Identity</th>
+                        <th>Product Traded</th>
+                        <th>Sale Price</th>
+                        <th>Qty Sold</th>
+                        <th>GST Tax Pool</th>
+                        <th>Gross Settlement</th>
+                    </tr>
+                </thead>
+                <tbody id="report-sales-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="report-purchase-section" class="content-box" style="display: none;">
+        <div class="box-header" style="background: #ebf8ff; border-bottom: 1px solid #bee3f8;">
+            <h2 style="color: #2b6cb0;"><i class="fa-solid fa-file-shield"></i> Inventory Replenishment Audit Sheet</h2>
+        </div>
+        <div style="overflow-x: auto; padding: 0;">
+            <table class="dashboard-table">
+                <thead>
+                    <tr style="background: #ebf8ff;">
+                        <th>Date</th>
+                        <th>Invoice No</th>
+                        <th>Supplier Vendor</th>
+                        <th>Product Retained</th>
+                        <th>Cost Rate</th>
+                        <th>Qty Procured</th>
+                        <th>Taxable Base</th>
+                        <th>GST Paid</th>
+                        <th>Gross Outflow</th>
+                    </tr>
+                </thead>
+                <tbody id="report-purchase-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+    <div id="parties-view" class="app-view">
+        <header class="dashboard-header">
+            <div>
+                <h1>Parties </h1>
+                <p class="current-date">Manage Supplier profiles</p>
+            </div>
+            <!--<button class="btn-primary" id="add-party-btn"><i class="fa-solid fa-user-plus"></i> Add New Party</button>-->
+            <button onclick="openNewPartyModal()" style="background-color: #00a854; color: white; border: none; padding: 10px 20px; font-size: 14px; font-weight: 600; border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                <span style="font-size: 16px;">+</span> Add New Party
+            </button>
+        </header>
+        
+        <section class="dashboard-details">
+            <div class="content-box">
+                <div class="table-responsive">
+                    <table class="dashboard-table">
+                        <thead>
+                            <tr>
+                                <th>Party Name</th>
+                                <th>Type</th>
+                                <th>Contact Number</th>
+                                <th>GSTIN</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody id="parties-tbody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+
+    <div id="sales-view" class="app-view">
+        <header class="dashboard-header">
+            <div>
+                <h1 id="sales-view-title">Sales Invoice Terminal</h1>
+                <p class="current-date">Log customized manual invoices with integrated automated GST calculations</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-secondary" id="btn-view-sales-history"><i class="fa-solid fa-history"></i> View Invoice History</button>
+                <button class="btn-success" id="btn-save-invoice"><i class="fa-solid fa-floppy-disk"></i> Complete & Save Bill</button>
+            </div>
+        </header>
+
+        <div id="invoice-creation-container">
+            <section class="dashboard-details" style="margin-bottom: 20px;">
+                <div class="content-box" style="padding: 20px;">
+                    <input type="hidden" id="sale-invoice-id" value="">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Invoice/Bill No. (Manual Entry) *</label>
+                            <input type="text" id="sale-bill-no" placeholder="e.g., 1111" required style="font-weight:700; color:#2c3e50;">
+                        </div>
+                        <div class="form-group">
+                            <label>Billing Date</label>
+                            <input type="date" id="sale-date">
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label>Customer Selection *</label>
+                            <select id="sale-customer-select" style="padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px;"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row" id="new-customer-fields" style="margin-top: 15px; background: #fff8f0; padding: 12px; border: 1px dashed #ffa726; border-radius: 4px; display:none;">
+                        <div class="form-group" style="flex: 1.5;">
+                            <label style="color:#e65100;">New Customer Name *</label>
+                            <input type="text" id="sale-new-customer-name" placeholder="Enter Full Name">
+                        </div>
+                        <div class="form-group">
+                            <label style="color:#e65100;">Contact Number</label>
+                            <input type="text" id="sale-new-customer-phone" placeholder="Enter 10-digit Phone">
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label style="color:#e65100;">Billing Address</label>
+                            <input type="text" id="sale-new-customer-address" placeholder="Enter Street / City Address">
+                        </div>
+                    </div>
+
+                    <div class="form-row" id="existing-customer-display" style="margin-top: 15px;">
+                        <div class="form-group">
+                            <label>Contact Number</label>
+                            <input type="text" id="sale-customer-phone" readonly placeholder="No profile selected" style="background:#f8f9fa;">
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label>Billing Address</label>
+                            <input type="text" id="sale-customer-address" readonly placeholder="No profile selected" style="background:#f8f9fa;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-details">
+                <div class="content-box">
+                    <div class="box-header" style="background:#f8f9fa;">
+                        <h2><i class="fa-solid fa-cart-flatbed-item"></i> Invoice Item Records</h2>
+                        <button class="btn-primary" id="btn-add-invoice-row" style="padding:6px 12px; font-size:0.8rem;"><i class="fa-solid fa-plus"></i> Add Item Line</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dashboard-table" id="invoice-items-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 30%;">Select Item Product</th>
+                                    <th style="width: 12%;">Rate (₹)</th>
+                                    <th style="width: 10%;">Qty</th>
+                                    <th style="width: 15%;">GST Rate</th>
+                                    <th style="width: 13%;">GST Amt (₹)</th>
+                                    <th style="width: 15%;">Total (Inc. GST)</th>
+                                    <th style="width: 5%; text-align: center;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoice-items-tbody">
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:20px; border-top:1px solid #eef2f5; background:#fafdff;">
+                        <div style="display:flex; gap:20px; font-size:0.9rem; color:#7f8c8d;">
+                            <div>CGST (Central Tax): <span id="summary-cgst" style="font-weight:600; color:#2c3e50;">₹ 0.00</span></div>
+                            <div>SGST (State Tax): <span id="summary-sgst" style="font-weight:600; color:#2c3e50;">₹ 0.00</span></div>
+                            <div>Total Tax Pool: <span id="summary-total-tax" style="font-weight:600; color:#2c3e50;">₹ 0.00</span></div>
+                        </div>
+                        <div style="text-align:right;">
+                            <span style="font-size:1rem; font-weight:600; color:#7f8c8d; margin-right:15px;">Grand Total (Net Amount):</span>
+                            <span id="invoice-grand-total" style="font-size:1.6rem; font-weight:700; color:#00a65a;">₹ 0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="invoice-history-container" style="display: none;">
+            <section class="dashboard-details">
+                <div class="content-box">
+                    <div class="box-header">
+                        <h2>List of Sales Invoices</h2>
+                        <button class="btn-primary" id="btn-trigger-new-invoice"><i class="fa-solid fa-file-invoice"></i> Create New Invoice</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Bill No</th>
+                                    <th>Date</th>
+                                    <th>Customer Profile Name</th>
+                                    <th>Grand Total Collected</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sales-history-tbody">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="purchase-view" class="app-view">
+        <header class="dashboard-header">
+            <div>
+                <h1 id="purchase-view-title">Purchase Bill Terminal</h1>
+                <p class="current-date">Log incoming supplier stock bills with dynamic tax evaluations</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-secondary" id="btn-view-purchase-history"><i class="fa-solid fa-history"></i> Purchase History</button>
+                <button class="btn-success" id="btn-save-purchase"><i class="fa-solid fa-file-invoice-dollar"></i> Save Purchase Bill</button>
+            </div>
+        </header>
+
+        <div id="purchase-creation-container">
+            <section class="dashboard-details" style="margin-bottom: 20px;">
+                <div class="content-box" style="padding: 20px;">
+                    <input type="hidden" id="purchase-bill-id" value="">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Purchase Bill No. *</label>
+                            <input type="text" id="pur-bill-no" placeholder="e.g., PUR/26-27/043" required style="font-weight:700; color:#2c3e50;">
+                        </div>
+                        <div class="form-group">
+                            <label>Purchase Date</label>
+                            <input type="date" id="pur-date">
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label>Supplier / Vendor Selection *</label>
+                            <select id="pur-supplier-select" style="padding: 8px 12px; border: 1px solid #ced4da; border-radius: 4px;"></select>
+                        </div>
+                    </div>
+
+                    <div class="form-row" id="pur-new-supplier-fields" style="margin-top: 15px; background: #f0f7ff; padding: 12px; border: 1px dashed #29b6f6; border-radius: 4px; display:none;">
+                        <div class="form-group" style="flex: 1.5;">
+                            <label style="color:#0288d1;">New Supplier / Company Name *</label>
+                            <input type="text" id="pur-new-name" placeholder="Enter Supplier Legal Business Name">
+                        </div>
+                        <div class="form-group">
+                            <label style="color:#0288d1;">Contact Number</label>
+                            <input type="text" id="pur-new-phone" placeholder="Enter Phone No.">
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label style="color:#0288d1;">Billing Address</label>
+                            <input type="text" id="pur-new-address" placeholder="Enter Street / Warehouse Location">
+                        </div>
+                    </div>
+
+                    <div class="form-row" id="pur-existing-supplier-display" style="margin-top: 15px;">
+                        <div class="form-group">
+                            <label>Supplier Contact</label>
+                            <input type="text" id="pur-supplier-phone" readonly placeholder="No supplier selected" style="background:#f8f9fa;">
+                        </div>
+                        <div class="form-group" style="flex: 2;">
+                            <label>Supplier Address</label>
+                            <input type="text" id="pur-supplier-address" readonly placeholder="No supplier selected" style="background:#f8f9fa;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="dashboard-details">
+                <div class="content-box">
+                    <div class="box-header" style="background:#f8f9fa;">
+                        <h2><i class="fa-solid fa-boxes-stacked"></i> Incoming Item Line Items</h2>
+                        <button class="btn-primary" id="btn-add-purchase-row" style="padding:6px 12px; font-size:0.8rem;"><i class="fa-solid fa-plus"></i> Add Product Line</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dashboard-table" id="purchase-items-table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 30%;">Select Product Item</th>
+                                    <th style="width: 12%;">Pur. Rate (₹)</th>
+                                    <th style="width: 10%;">Qty</th>
+                                    <th style="width: 13%;">Amt (Before GST)</th>
+                                    <th style="width: 12%;">GST %</th>
+                                    <th style="width: 18%;">Total (With GST)</th>
+                                    <th style="width: 5%; text-align: center;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="purchase-items-tbody">
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:20px; border-top:1px solid #eef2f5; background:#fafdff;">
+                        <div style="display:flex; gap:25px; font-size:0.95rem; color:#7f8c8d;">
+                            <div>Total Taxable (Before GST): <span id="pur-summary-taxable" style="font-weight:600; color:#2c3e50;">₹ 0.00</span></div>
+                            <div>Total GST Tax Component: <span id="pur-summary-tax" style="font-weight:600; color:#c0392b;">₹ 0.00</span></div>
+                        </div>
+                        <div style="text-align:right;">
+                            <span style="font-size:1rem; font-weight:600; color:#7f8c8d; margin-right:15px;">Grand Purchase Total (Net Payable):</span>
+                            <span id="purchase-grand-total" style="font-size:1.6rem; font-weight:700; color:#2980b9;">₹ 0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="purchase-history-container" style="display: none;">
+            <section class="dashboard-details">
+                <div class="content-box">
+                    <div class="box-header">
+                        <h2>List of Purchase Vouchers</h2>
+                        <button class="btn-primary" id="btn-trigger-new-purchase"><i class="fa-solid fa-file-circle-plus"></i> Log New Purchase Bill</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="dashboard-table">
+                            <thead>
+                                <tr>
+                                    <th>Bill No</th>
+                                    <th>Date</th>
+                                    <th>Supplier Name</th>
+                                    <th>Taxable (Excl. Tax)</th>
+                                    <th>Grand Total (Incl. Tax)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="purchase-history-tbody">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</main>
+    </div>
+</div>
+ <script src="app.js"></script>
+
+ <div id="item-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Item</h2>
+                <span class="modal-close" id="close-modal-btn">&times;</span>
+            </div>
+            <form id="item-form">
+    <input type="hidden" id="form-item-id">
+
+    <div class="form-group">
+        <label>Item Name *</label>
+        <input type="text" id="form-item-name" required placeholder="e.g. chawal">
+    </div>
+
+    <div class="form-row" style="display: flex; gap: 15px;">
+        <div class="form-group" style="flex: 1;">
+            <label>Net Weight (gm)</label>
+            <input type="number" id="form-net-weight" placeholder="20">
+        </div>
+        <div class="form-group" style="flex: 1;">
+            <label>Unit Type</label>
+            <input type="text" id="form-unit" placeholder="PCS1">
+        </div>
+    </div>
+
+    <div class="form-row" style="display: flex; gap: 15px;">
+        <div class="form-group" style="flex: 1;">
+            <label>Purchase Price (₹) *</label>
+            <input type="number" step="0.01" id="form-purchase-price" required>
+        </div>
+        <div class="form-group" style="flex: 1;">
+            <label>Sale Price (₹) *</label>
+            <input type="number" step="0.01" id="form-sale-price" required>
+        </div>
+    </div>
+
+    <div class="form-row" style="display: flex; gap: 15px;">
+        <div class="form-group" style="flex: 1;">
+            <label>Current Stock *</label>
+            <input type="number" id="form-current-stock" required>
+        </div>
+        <div class="form-group" style="flex: 1;">
+            <label>Minimum Stock Required *</label>
+            <input type="number" id="form-min-required" required>
+        </div>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0 15px 0;">
+
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn-secondary" id="btn-cancel-modal" style="background:#e0e0e0; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; font-weight:600; color:#333;">Cancel</button>
+        <button type="submit" class="btn-success" style="background:#00a86b; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; font-weight:600; color:white;">Save Record</button>
+    <div class="modal-footer" style="display: flex; justify-content: space-between; width: 100%;">
+        <button type="button" id="btn-delete-inventory-item" class="btn-danger" style="background-color:#7c3636; border:none; padding:10px 20px; border-radius:4px; cursor:pointer; font-weight:600;">Delete Item </button>
+    </div>
+</form>
+
+    <div id="party-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
+    <div style="background: white; padding: 24px; border-radius: 8px; width: 450px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        
+        <div class="modal-header">
+            <h2 style="margin-top: 0; color: #1e293b; font-size: 1.5rem;">Add New Business Party</h2>
+        </div>
+        <hr style="border: 0; border-top: 1px solid #e2e8f0; margin-bottom: 16px;">
+        
+        <form id="party-form">
+            <input type="hidden" id="form-party-id" value="">
+            
+            <div style="margin-bottom: 12px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Party/Company Name *</label>
+                <input type="text" id="form-party-name" required style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box;">
+            </div>
+            
+            <div style="margin-bottom: 12px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Relationship Type</label>
+                <select id="form-party-type" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box;">
+                    <option value="Supplier">Supplier / Vendor</option>
+                    <option value="Customer">Customer</option>
+                </select>
+            </div>
+            
+            <div style="margin-bottom: 12px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Contact Phone Number</label>
+                <input type="text" id="form-party-phone" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box;">
+            </div>
+            
+            <div style="margin-bottom: 12px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">GSTIN Identification Number</label>
+                <input type="text" id="form-party-gstin" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box;">
+            </div>
+            
+            <div style="margin-bottom: 16px;">
+                <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Billing Address Details</label>
+                <textarea id="form-party-address" rows="2" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:4px; box-sizing:border-box; resize:vertical;"></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                <button type="button" id="delete-party-btn" style="background-color:#d32f2f; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer; font-weight:600; display:none;">
+                    <i class="fa-solid fa-trash-can"></i> Delete
+                </button>
+                
+                <div style="margin-left: auto;">
+                    <button type="button" id="cancel-party-modal" style="background:#e2e8f0; color:#475569; border:none; padding:8px 16px; border-radius:4px; cursor:pointer; font-weight:600; margin-right:8px;">Cancel</button>
+                    <button type="submit" style="background:#00875a; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer; font-weight:600;">Save Profile</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+    </div>
+</div>
+</body>
+</html>
